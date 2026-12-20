@@ -1,0 +1,312 @@
+/* ==========================================================================
+   The Natural Store — Botanical Forest (#2E5126) Design System
+   Tightly harmonized to the Brand Logo Ink (#2E5126) for Light & Dark Modes
+   ========================================================================== */
+
+:root {
+  --tns-forest: #2E5126;
+  --tns-canopy: #1B3215;
+  --tns-leaf: #4A783D;
+  --tns-sage: #8EC37D;
+  --tns-gold: #D9A226;
+  --tns-amber: #C58917;
+  --tns-canvas: #F6F8F3;
+  --tns-surface: #FFFFFF;
+  --tns-subtle: #EAF0E4;
+  --tns-ink: #2E5126;
+  --tns-ink-strong: #1B3215;
+  --tns-muted: #52664D;
+  --tns-border: rgba(46, 81, 38, 0.13);
+}
+
+.dark {
+  --tns-canvas: #0D160B;
+  --tns-surface: #142211;
+  --tns-subtle: #1C2F18;
+  --tns-ink: #EEF4E9;
+  --tns-ink-strong: #F7FAF4;
+  --tns-muted: #A8BC9F;
+  --tns-border: rgba(238, 244, 233, 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--tns-canvas);
+    color: var(--tns-ink-strong);
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--tns-canvas);
+    color: var(--tns-ink-strong);
+    overflow-x: hidden;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Photorealistic Honeybee wing motion-blur & flight micro-kinematics (compositor-only transforms) */
+@keyframes beeWingFront {
+  0%, 100% {
+    transform: rotate(-8deg) scaleY(1) scaleX(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: rotate(28deg) scaleY(0.42) scaleX(0.94);
+    opacity: 0.56;
+  }
+}
+
+@keyframes beeWingBack {
+  0%, 100% {
+    transform: rotate(16deg) scaleY(0.72) skewX(-6deg);
+    opacity: 0.52;
+  }
+  50% {
+    transform: rotate(-20deg) scaleY(0.38) skewX(6deg);
+    opacity: 0.24;
+  }
+}
+
+@keyframes beeWingRestShimmer {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.015) rotate(-1.6deg);
+  }
+}
+
+@keyframes beeHoverBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4.5px, 0);
+  }
+}
+
+@keyframes beeAntennae {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(-4deg);
+  }
+  70% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes honeyDripStretch {
+  0%, 100% {
+    transform: scaleY(0.92);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleY(1.16);
+    opacity: 1;
+  }
+}
+
+@keyframes honeyDropFall {
+  0% {
+    transform: translateY(0) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  85% {
+    transform: translateY(34px) scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(44px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes floatPollen {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(14px, -22px, 0) scale(1.2);
+    opacity: 0.65;
+  }
+}
+
+.animate-bee-wing-left {
+  transform-origin: 57% 43%;
+  animation: beeWingBack var(--tns-wing-back-dur, 74ms) ease-in-out infinite;
+}
+
+.animate-bee-wing-right {
+  transform-origin: 57% 43%;
+  animation: beeWingFront var(--tns-wing-front-dur, 62ms) ease-in-out infinite;
+}
+
+.bee-perched-breathing {
+  transform-origin: 52% 60%;
+  animation: beeWingRestShimmer 2.8s ease-in-out infinite;
+}
+
+.animate-bee-hover {
+  animation: beeHoverBob 2.4s ease-in-out infinite;
+}
+
+.animate-bee-antennae {
+  transform-origin: 64px 35px;
+  animation: beeAntennae 2.4s ease-in-out infinite;
+}
+
+@keyframes flowerBreezeSway {
+  0%, 100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+@keyframes flowerNectarGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.92;
+  }
+}
+
+.animate-flower-sway {
+  transform-origin: 36% 96%;
+  animation: flowerBreezeSway 5.2s ease-in-out infinite;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flower-pollinating .animate-flower-sway {
+  transform: rotate(-6.5deg) translateY(5px) scale(0.98);
+}
+
+.animate-stamen-glow {
+  transform-origin: center;
+  animation: flowerNectarGlow 2.8s ease-in-out infinite;
+}
+
+.animate-honey-drip {
+  transform-origin: top center;
+  animation: honeyDripStretch 4.8s ease-in-out infinite;
+}
+
+.animate-honey-drop {
+  animation: honeyDropFall 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.animate-pollen {
+  animation: floatPollen 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-bee-wing-left,
+  .animate-bee-wing-right,
+  .animate-bee-hover,
+  .animate-bee-antennae,
+  .animate-honey-drip,
+  .animate-honey-drop,
+  .animate-pollen {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(46, 81, 38, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(46, 81, 38, 0.32);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(46, 81, 38, 0.55);
+}
+
+/* Harmonized Dark Mode surfaces for User & Admin management portals */
+.dark .tns-portal .bg-white {
+  background-color: #142211;
+}
+
+.dark .tns-portal .bg-\[\#F7F9F4\],
+.dark .tns-portal .bg-\[\#F6F8F3\],
+.dark .tns-portal .bg-\[\#EDF2E8\] {
+  background-color: #1C2F18;
+}
+
+.dark .tns-portal .text-\[\#2E5126\],
+.dark .tns-portal .text-\[\#1C3317\],
+.dark .tns-portal .text-\[\#1B3215\] {
+  color: #EEF4E9;
+}
+
+.dark .tns-portal .text-\[\#53654D\],
+.dark .tns-portal .text-\[\#52664D\] {
+  color: #A8BC9F;
+}
+
+.dark .tns-portal .text-\[\#C58917\] {
+  color: #8EC37D;
+}
+
+.dark .tns-portal .bg-\[\#2E5126\] {
+  background-color: #4A783D;
+}
+
+.dark .tns-portal .border-\[\#2E5126\]\/10,
+.dark .tns-portal .border-\[\#2E5126\]\/12,
+.dark .tns-portal .border-\[\#2E5126\]\/15,
+.dark .tns-portal .border-\[\#2E5126\]\/20 {
+  border-color: rgba(238, 244, 233, 0.14);
+}
+
+.dark .tns-portal input,
+.dark .tns-portal select,
+.dark .tns-portal textarea {
+  background-color: #0D160B;
+  color: #EEF4E9;
+  border-color: rgba(238, 244, 233, 0.18);
+}
+

@@ -1,0 +1,8 @@
+{
+  "name": "Aurelia Apiary — Luxury Raw Honey Storefront",
+  "description": "Artisanal raw honey e-commerce platform with interactive honey bee animations, nine editable honey collections, customer dashboard, and full admin management panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
