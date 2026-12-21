@@ -7,10 +7,13 @@ if (!url || !key) throw new Error('Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_
 
 const app = express();
 const port = Number(process.env.PORT || process.env.API_PORT || 5000);
-const allowedOrigin = process.env.APP_URL || 'http://localhost:3000';
+const allowedOrigins = (process.env.APP_URL || process.env.APP_URLS || 'http://localhost:3000')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
 app.use((req, res, next) => {
   const origin = req.headers.origin;
-  if (origin === allowedOrigin) {
+  if (allowedOrigins.includes('*') || (origin && allowedOrigins.includes(origin.replace(/\/+$/, '')))) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');

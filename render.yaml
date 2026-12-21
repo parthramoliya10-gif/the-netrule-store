@@ -14,4 +14,6 @@ services:
       - key: VITE_SUPABASE_ANON_KEY
         sync: false
       - key: APP_URL
+        value: https://beadsdesign.store
+      - key: APP_URLS
         sync: false

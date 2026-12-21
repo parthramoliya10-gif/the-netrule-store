@@ -2,8 +2,10 @@ import { supabase } from '../supabase/supabaseClient';
 
 /** Express API client. Authenticated requests automatically forward the Supabase JWT. */
 
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim();
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api/v1';
+  (configuredApiBaseUrl || 'https://the-netrule-store-c6tv.onrender.com/api/v1')
+    .replace(/\/+$/, '');
 
 export interface ApiResponse<T> {
   success: boolean;
